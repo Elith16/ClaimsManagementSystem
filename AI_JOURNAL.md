@@ -312,7 +312,6 @@ Create the C# domain models, define claim statuses and establish the database co
 ## Entry 06 - Domain Models and Enumerations
 
 
-
 \### My Prompt
 
 I requested step-by-step guidance on implementing the core domain models and enumerations based on the documented system design.
@@ -380,4 +379,164 @@ Database relationships, data persistence, business rule validation and functiona
 \### Next Step
 
 Configure Entity Framework Core and SQLite, establish entity relationships and create the initial database migration.
+
+## Entry 07 - Database Configuration and Initial Migration
+
+
+
+\### My Prompt
+
+
+
+I requested step-by-step guidance on configuring Entity Framework Core and SQLite, establishing database relationships, generating the initial migration and verifying the database structure.
+
+
+
+\### AI Recommendations
+
+
+
+\- Install Entity Framework Core SQLite, Design and Tools packages compatible with .NET 10.
+
+\- Create ClaimsDbContext.cs inside the Data folder.
+
+\- Define DbSet properties for the four core domain models.
+
+\- Configure entity relationships and foreign keys using the Fluent API.
+
+\- Use restrictive delete behaviour to prevent accidental deletion of related records.
+
+\- Configure the SQLite connection string in appsettings.json.
+
+\- Register ClaimsDbContext in Program.cs.
+
+\- Use Entity Framework Core migrations to create and manage the database schema.
+
+\- Verify the generated database using DB Browser for SQLite.
+
+\- Exclude generated local database files from Git while retaining the migration files.
+
+
+
+\### My Decision
+
+
+
+I accepted the proposed database configuration and implemented SQLite with Entity Framework Core using version 10.0.15 of the required packages.
+
+
+
+I also accepted the proposed entity relationships, foreign key configurations and migration-based approach to database management.
+
+
+
+\### My Reasoning
+
+* SQLite is lightweight, easy to configure and does not require a separate database server, making it suitable for local development within the assessment time limit.
+* Entity Framework Core simplifies database operations and allows database schema changes to be managed through migrations.
+* Explicit foreign key relationships help maintain data integrity between users, claims, claim histories and information requests.
+* Restrictive delete behaviour helps prevent accidental deletion of records that are referenced by other entities.
+* Excluding local database files from Git prevents generated data from being unnecessarily included in the repository. Retaining migration files allows other developers to recreate the database structure.
+
+
+
+\### Challenges and Overrides
+
+
+
+Visual Studio initially displayed only two migration files in Solution Explorer. With AI guidance, I expanded the migration file and confirmed that the associated Designer.cs file was nested underneath it.
+
+
+
+I also reviewed the generated migration code to verify that the expected tables, primary keys, foreign keys and indexes were defined correctly.
+
+
+
+The existing .gitignore file already contained most SQLite exclusion rules. I added the missing \*.db-journal rule instead of replacing the existing configuration.
+
+
+
+No changes were made to the previously accepted database architecture.
+
+
+
+\### Actions Taken
+
+
+
+\- Installed Microsoft.EntityFrameworkCore.Sqlite version 10.0.15.
+
+\- Installed Microsoft.EntityFrameworkCore.Design version 10.0.15.
+
+\- Installed Microsoft.EntityFrameworkCore.Tools version 10.0.15.
+
+\- Created ClaimsDbContext.cs in the Data folder.
+
+\- Defined DbSet properties for User, Claim, ClaimHistory and InformationRequest.
+
+\- Configured entity relationships and foreign keys.
+
+\- Configured restrictive delete behaviour.
+
+\- Added the SQLite connection string in appsettings.json.
+
+\- Registered ClaimsDbContext in Program.cs.
+
+\- Successfully built the solution after each configuration step.
+
+\- Generated the InitialCreate migration using Add-Migration InitialCreate.
+
+\- Reviewed the generated migration code.
+
+\- Successfully applied the migration using Update-Database.
+
+\- Verified the generated claims.db file using DB Browser for SQLite.
+
+\- Confirmed that all four core database tables and six foreign key indexes were created.
+
+\- Updated .gitignore to exclude SQLite rollback journal files.
+
+\- Verified that claims.db is ignored by Git using git check-ignore.
+
+
+
+\### Outcome
+
+
+
+The SQLite database has been successfully configured and created using Entity Framework Core migrations.
+
+
+
+The following core database tables were verified:
+
+
+
+\- Users
+
+\- Claims
+
+\- ClaimHistories
+
+\- InformationRequests
+
+
+
+The generated database also contains internal SQLite and Entity Framework Core management tables.
+
+
+
+The backend solution builds without compilation errors, and the initial database migration was applied successfully.
+
+
+
+Database persistence is now configured. However, sample data, claims API operations, business rule validation and functional testing have not yet been implemented.
+
+
+
+\### Next Step
+
+
+
+Commit the database configuration and migration files to Git, then implement sample user seeding to support subsequent claims submission, assignment and workflow testing.
 
