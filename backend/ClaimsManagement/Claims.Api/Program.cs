@@ -1,4 +1,5 @@
 using Claims.Api.Data;
+using Claims.Api.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +15,9 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<ClaimsDbContext>(options =>
     options.UseSqlite(
         builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Register claim business logic service
+builder.Services.AddScoped<ClaimService>();
 
 var app = builder.Build();
 
