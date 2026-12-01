@@ -223,3 +223,85 @@ This confirms that the backend can receive HTTP requests and return JSON respons
 
 Commit the verified backend project to Git, design the claims domain model and configure SQLite with Entity Framework Core.
 
+## Entry 05 - System Architecture and Design
+
+
+
+\### My Prompt
+
+
+
+I requested AI assistance in designing the Claims Management System based on the assessment requirements before implementing the backend business logic.
+
+
+
+\### AI Recommendations
+
+
+
+\- Use a modular monolith architecture instead of microservices.
+
+\- Use SQLite and Entity Framework Core for data persistence.
+
+\- Define six claim statuses with controlled status transitions.
+
+\- Separate immediate operations using REST API from asynchronous events using Kafka.
+
+\- Introduce core entities for users, claims, claim history and information requests.
+
+\- Prioritize backend functionality before frontend development.
+
+\- Document the proposed architecture, business rules and development scope in SYSTEM\_DESIGN.md.
+
+
+
+\### My Decision
+
+
+
+I reviewed and accepted the following proposed design decisions:
+
+
+
+\- Architecture: Modular monolith.
+
+\- Database: SQLite.
+
+\- Claims lifecycle: Six proposed claim statuses.
+
+\- Communication: REST API and Kafka.
+
+\- Development scope: Backend-first development.
+
+
+
+\### My Reasoning
+
+
+
+* Architecture: I chose a modular monolith because it reduces development complexity and allows me to manage different system components within a single application. It is also more practical within the assessment time limit.
+* Database: I chose SQLite because it is lightweight, easy to configure and does not require a separate database server. Entity Framework Core simplifies database operations and maintenance.
+* Claims Lifecycle: I accepted the proposed claim statuses because they provide a structured workflow and help prevent invalid status transitions during claim processing.
+* Communication: I chose REST API for operations that require immediate responses and Kafka for asynchronous event processing. This provides a clear separation between synchronous and asynchronous operations.
+* Development Scope: I decided to prioritize backend development because the business logic, database structure and API functionality should be established and tested before integrating the frontend.
+
+
+
+\### Challenges and Overrides
+
+
+
+No changes were requested to the five reviewed design decisions at this stage.
+
+
+
+The detailed data model, business rules and reporting calculations remain subject to further review during implementation.
+
+
+
+\### Next Step
+
+
+
+Create the C# domain models, define claim statuses and establish the database configuration.
+
