@@ -127,3 +127,99 @@ I requested guidance on creating the project structure, initializing Git and con
 
 Create the initial project documentation, make the first Git commit and initialize the ASP.NET Core Web API.
 
+## Entry 04 - Backend Project Setup and Verification
+
+
+
+\### My Prompt
+
+I requested step-by-step guidance on creating, configuring and testing an ASP.NET Core Web API project using Visual Studio 2026.
+
+
+
+\### AI Recommendations
+
+\- Use .NET 10 LTS for backend development.
+
+\- Use controller-based REST API endpoints.
+
+\- Enable HTTPS and OpenAPI support.
+
+\- Run the backend locally without containerizing it initially.
+
+\- Use Docker for Kafka integration later.
+
+\- Verify the generated API before implementing claims functionality.
+
+
+
+\### My Decision
+
+I accepted the recommended backend configuration and decided to verify the generated API before introducing database dependencies and business logic.
+
+
+
+\### My Reasoning
+
+* .NET 10 LTS provides a long-term supported framework for backend development. Controller-based APIs provide a structured approach to organizing endpoints.
+* Testing the generated API first allows me to identify environment or configuration problems before implementing more complex functionality.
+* Running the backend locally also reduces initial setup complexity.
+
+
+
+\### Challenges and Overrides
+
+The browser did not open automatically when the backend started. With AI guidance, I located the HTTPS and HTTP URLs through the Visual Studio Output window and manually tested the API endpoint.
+
+
+
+No architecture overrides were made during this stage.
+
+
+
+\### Actions Taken
+
+\- Created the ClaimsManagement solution.
+
+\- Created the Claims.Api ASP.NET Core Web API project.
+
+\- Selected .NET 10 LTS.
+
+\- Enabled HTTPS, OpenAPI and controllers.
+
+\- Disabled initial container support and Aspire orchestration.
+
+\- Built and launched the backend application.
+
+\- Manually tested the WeatherForecast endpoint through the browser.
+
+
+
+\### Outcome
+
+* The backend application started successfully using the .NET 10 runtime.
+* The local Git repository was successfully initialized and configured. The AI working journal, README.md and .gitignore files were created and committed to the main branch.
+* The first commit was verified using git log --oneline, and git status confirmed a clean working tree.
+
+
+
+Local backend URLs:
+
+\- HTTPS: https://localhost:7230
+
+\- HTTP: http://localhost:5043
+
+
+
+The GET /weatherforecast endpoint successfully returned five sample records in JSON format.
+
+
+
+This confirms that the backend can receive HTTP requests and return JSON responses. Claims functionality has not yet been implemented or tested.
+
+
+
+\### Next Step
+
+Commit the verified backend project to Git, design the claims domain model and configure SQLite with Entity Framework Core.
+
