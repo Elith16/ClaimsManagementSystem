@@ -17,6 +17,18 @@ builder.Services.AddDbContext<ClaimsDbContext>(options =>
 
 var app = builder.Build();
 
+// Seed sample users for local development.
+if (app.Environment.IsDevelopment())
+{
+    using (var scope = app.Services.CreateScope())
+    {
+        var context = scope.ServiceProvider
+            .GetRequiredService<ClaimsDbContext>();
+
+        await DbSeeder.SeedAsync(context);
+    }
+}
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {

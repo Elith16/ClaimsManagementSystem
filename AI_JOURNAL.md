@@ -312,6 +312,7 @@ Create the C# domain models, define claim statuses and establish the database co
 ## Entry 06 - Domain Models and Enumerations
 
 
+
 \### My Prompt
 
 I requested step-by-step guidance on implementing the core domain models and enumerations based on the documented system design.
@@ -539,4 +540,140 @@ Database persistence is now configured. However, sample data, claims API operati
 
 
 Commit the database configuration and migration files to Git, then implement sample user seeding to support subsequent claims submission, assignment and workflow testing.
+
+## Entry 08 - Database Seeding and Verification
+
+
+
+\### My Prompt
+
+
+
+I requested step-by-step guidance on implementing database seeding to provide initial sample users for developing and testing the claims management functionality.
+
+
+
+\### AI Recommendations
+
+
+
+\- Create a dedicated DbSeeder.cs file inside the Data folder.
+
+\- Create two sample claimants and two sample claims officers.
+
+\- Use asynchronous Entity Framework Core methods to insert sample records.
+
+\- Check whether the Users table already contains records before inserting sample users.
+
+\- Execute database seeding only in the development environment.
+
+\- Verify the inserted records using DB Browser for SQLite.
+
+\- Restart the application to test duplicate prevention.
+
+
+
+\### My Decision
+
+
+
+I accepted the proposed database seeding approach and implemented sample users for local development and testing.
+
+
+
+\### My Reasoning
+
+
+
+Database seeding provides initial test data without requiring manual insertion of user records.
+
+
+
+Separating the seeding logic into a dedicated class improves code organization and maintainability.
+
+
+
+Checking for existing records prevents repeated insertion of sample users during normal application restarts.
+
+
+
+Restricting sample data seeding to the development environment helps prevent test users from being automatically inserted into a production database.
+
+
+
+\### Challenges and Overrides
+
+
+
+No major implementation errors were encountered during this stage.
+
+
+
+AI guidance was used to verify the application startup process, inspect the SQLite database and perform the duplicate prevention test.
+
+
+
+No architecture overrides were made during this stage.
+
+
+
+\### Actions Taken
+
+
+
+\- Created DbSeeder.cs inside the Data folder.
+
+\- Implemented asynchronous database seeding logic.
+
+\- Configured four sample users with claimant and claims officer roles.
+
+\- Registered the database seeding execution in Program.cs.
+
+\- Successfully built and launched the backend application.
+
+\- Verified the inserted users using DB Browser for SQLite.
+
+\- Restarted the application and verified that no additional sample users were inserted.
+
+
+
+\### Outcome
+
+
+
+Database seeding was successfully implemented and verified.
+
+
+
+The Users table contains four sample records:
+
+
+
+\- Alice Tan — Claimant.
+
+\- Daniel Lee — Claimant.
+
+\- Sarah Lim — Claims Officer.
+
+\- Michael Wong — Claims Officer.
+
+
+
+The application restarted successfully, and the Users table retained exactly four records with unchanged IDs and creation timestamps.
+
+
+
+The duplicate prevention test passed for a normal application restart.
+
+
+
+Authentication, authorization and claims business logic have not yet been implemented or tested.
+
+
+
+\### Next Step
+
+
+
+Commit the database seeding implementation to Git and begin developing the claims REST API, including DTOs, business logic and controller endpoints.
 
