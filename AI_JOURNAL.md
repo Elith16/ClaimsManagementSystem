@@ -38,12 +38,17 @@ I decided to accept the proposed technology stack, which includes C#, ASP.NET Co
 
 \### My Reasoning
 
-* C# and Angular match the preferred technologies stated in the assessment.
-* SQLite is easier to configure and does not require a separate database server.
-* A modular monolith reduces development complexity within the limited assessment time.
-* REST API allows users to perform operations and receive immediate responses.
-* Kafka supports asynchronous event processing.
-* Prioritizing the backend follows the assessment guidelines and allows me to focus on building reliable business logic first.
+C# and Angular match the preferred technologies stated in the assessment.
+
+SQLite is easier to configure and does not require a separate database server.
+
+A modular monolith reduces development complexity within the limited assessment time.
+
+REST API allows users to perform operations and receive immediate responses.
+
+Kafka supports asynchronous event processing.
+
+Prioritizing the backend follows the assessment guidelines and allows me to focus on building reliable business logic first.
 
 
 
@@ -163,9 +168,11 @@ I accepted the recommended backend configuration and decided to verify the gener
 
 \### My Reasoning
 
-* .NET 10 LTS provides a long-term supported framework for backend development. Controller-based APIs provide a structured approach to organizing endpoints.
-* Testing the generated API first allows me to identify environment or configuration problems before implementing more complex functionality.
-* Running the backend locally also reduces initial setup complexity.
+.NET 10 LTS provides a long-term supported framework for backend development. Controller-based APIs provide a structured approach to organizing endpoints.
+
+Testing the generated API first allows me to identify environment or configuration problems before implementing more complex functionality.
+
+Running the backend locally also reduces initial setup complexity.
 
 
 
@@ -199,9 +206,11 @@ No architecture overrides were made during this stage.
 
 \### Outcome
 
-* The backend application started successfully using the .NET 10 runtime.
-* The local Git repository was successfully initialized and configured. The AI working journal, README.md and .gitignore files were created and committed to the main branch.
-* The first commit was verified using git log --oneline, and git status confirmed a clean working tree.
+The backend application started successfully using the .NET 10 runtime.
+
+The local Git repository was successfully initialized and configured. The AI working journal, README.md and .gitignore files were created and committed to the main branch.
+
+The first commit was verified using git log --oneline, and git status confirmed a clean working tree.
 
 
 
@@ -283,11 +292,15 @@ I reviewed and accepted the following proposed design decisions:
 
 
 
-* Architecture: I chose a modular monolith because it reduces development complexity and allows me to manage different system components within a single application. It is also more practical within the assessment time limit.
-* Database: I chose SQLite because it is lightweight, easy to configure and does not require a separate database server. Entity Framework Core simplifies database operations and maintenance.
-* Claims Lifecycle: I accepted the proposed claim statuses because they provide a structured workflow and help prevent invalid status transitions during claim processing.
-* Communication: I chose REST API for operations that require immediate responses and Kafka for asynchronous event processing. This provides a clear separation between synchronous and asynchronous operations.
-* Development Scope: I decided to prioritize backend development because the business logic, database structure and API functionality should be established and tested before integrating the frontend.
+Architecture: I chose a modular monolith because it reduces development complexity and allows me to manage different system components within a single application. It is also more practical within the assessment time limit.
+
+Database: I chose SQLite because it is lightweight, easy to configure and does not require a separate database server. Entity Framework Core simplifies database operations and maintenance.
+
+Claims Lifecycle: I accepted the proposed claim statuses because they provide a structured workflow and help prevent invalid status transitions during claim processing.
+
+Communication: I chose REST API for operations that require immediate responses and Kafka for asynchronous event processing. This provides a clear separation between synchronous and asynchronous operations.
+
+Development Scope: I decided to prioritize backend development because the business logic, database structure and API functionality should be established and tested before integrating the frontend.
 
 
 
@@ -309,7 +322,9 @@ The detailed data model, business rules and reporting calculations remain subjec
 
 Create the C# domain models, define claim statuses and establish the database configuration.
 
-## Entry 06 - Domain Models and Enumerations
+
+
+\## Entry 06 - Domain Models and Enumerations
 
 
 
@@ -381,11 +396,11 @@ Database relationships, data persistence, business rule validation and functiona
 
 Configure Entity Framework Core and SQLite, establish entity relationships and create the initial database migration.
 
-## Entry 07 - Database Configuration and Initial Migration
 
 
+\## Entry 07 - Database Configuration and Initial Migration
 
-\### My Prompt
+### My Prompt
 
 
 
@@ -433,11 +448,15 @@ I also accepted the proposed entity relationships, foreign key configurations an
 
 \### My Reasoning
 
-* SQLite is lightweight, easy to configure and does not require a separate database server, making it suitable for local development within the assessment time limit.
-* Entity Framework Core simplifies database operations and allows database schema changes to be managed through migrations.
-* Explicit foreign key relationships help maintain data integrity between users, claims, claim histories and information requests.
-* Restrictive delete behaviour helps prevent accidental deletion of records that are referenced by other entities.
-* Excluding local database files from Git prevents generated data from being unnecessarily included in the repository. Retaining migration files allows other developers to recreate the database structure.
+SQLite is lightweight, easy to configure and does not require a separate database server, making it suitable for local development within the assessment time limit.
+
+Entity Framework Core simplifies database operations and allows database schema changes to be managed through migrations.
+
+Explicit foreign key relationships help maintain data integrity between users, claims, claim histories and information requests.
+
+Restrictive delete behaviour helps prevent accidental deletion of records that are referenced by other entities.
+
+Excluding local database files from Git prevents generated data from being unnecessarily included in the repository. Retaining migration files allows other developers to recreate the database structure.
 
 
 
@@ -541,7 +560,9 @@ Database persistence is now configured. However, sample data, claims API operati
 
 Commit the database configuration and migration files to Git, then implement sample user seeding to support subsequent claims submission, assignment and workflow testing.
 
-## Entry 08 - Database Seeding and Verification
+
+
+\## Entry 08 - Database Seeding and Verification
 
 
 
@@ -585,10 +606,13 @@ I accepted the proposed database seeding approach and implemented sample users f
 
 
 
-* Database seeding provides initial test data without requiring manual insertion of user records.
-* Separating the seeding logic into a dedicated class improves code organization and maintainability.
-* Checking for existing records prevents repeated insertion of sample users during normal application restarts.
-* Restricting sample data seeding to the development environment helps prevent test users from being automatically inserted into a production database.
+Database seeding provides initial test data without requiring manual insertion of user records.
+
+Separating the seeding logic into a dedicated class improves code organization and maintainability.
+
+Checking for existing records prevents repeated insertion of sample users during normal application restarts.
+
+Restricting sample data seeding to the development environment helps prevent test users from being automatically inserted into a production database.
 
 
 
@@ -668,7 +692,9 @@ Authentication, authorization and claims business logic have not yet been implem
 
 Commit the database seeding implementation to Git and begin developing the claims REST API, including DTOs, business logic and controller endpoints.
 
-## Entry 09 - Data Transfer Objects (DTOs)
+
+
+\## Entry 09 - Data Transfer Objects (DTOs)
 
 
 
@@ -710,10 +736,13 @@ I accepted the proposed DTO structure and implemented six initial DTO classes fo
 
 \### My Reasoning
 
-* Separating DTOs from domain models improves code organization and prevents unnecessary database properties from being directly exposed through the API.
-* Using dedicated DTOs for different operations allows the backend to control which information can be submitted or returned.
-* Data annotation attributes provide basic input validation before business operations are performed.
-* Keeping business logic outside the DTO classes improves maintainability and supports separation of responsibilities.
+Separating DTOs from domain models improves code organization and prevents unnecessary database properties from being directly exposed through the API.
+
+Using dedicated DTOs for different operations allows the backend to control which information can be submitted or returned.
+
+Data annotation attributes provide basic input validation before business operations are performed.
+
+Keeping business logic outside the DTO classes improves maintainability and supports separation of responsibilities.
 
 
 
@@ -775,9 +804,11 @@ API endpoints, business rule enforcement, authorization and functional validatio
 
 
 
-Implement the claims service layer to handle claim operations, enforce business rules, validate claim status transitions and interact with the database.
+Implement the claims service layer to handle claim operations, enforce business rules, validate claim status transitions and interact with the database
 
-## Entry 10 - Claim Service Layer Implementation
+
+
+\## Entry 10 - Claim Service Layer Implementation
 
 
 
@@ -843,13 +874,19 @@ I also accepted the proposed approach of separating business logic from API cont
 
 
 
-* Separating business logic from API controllers improves code organization, maintainability and separation of responsibilities.
-* Using asynchronous database operations allows the application to handle database requests without unnecessarily blocking execution.
-* Validating claim status transitions helps prevent invalid operations during the claims lifecycle.
-* Role-based and ownership validation helps restrict claim operations according to user responsibilities.
-* Recording claim activities and status changes provides an audit trail that improves traceability and accountability.
-* Using database transactions during claim creation helps maintain consistency between claim records and their associated history records.
-* Mapping domain models to response DTOs provides a structured response and prevents unnecessary database properties from being directly exposed through the API.
+Separating business logic from API controllers improves code organization, maintainability and separation of responsibilities.
+
+Using asynchronous database operations allows the application to handle database requests without unnecessarily blocking execution.
+
+Validating claim status transitions helps prevent invalid operations during the claims lifecycle.
+
+Role-based and ownership validation helps restrict claim operations according to user responsibilities.
+
+Recording claim activities and status changes provides an audit trail that improves traceability and accountability.
+
+Using database transactions during claim creation helps maintain consistency between claim records and their associated history records.
+
+Mapping domain models to response DTOs provides a structured response and prevents unnecessary database properties from being directly exposed through the API.
 
 
 
@@ -983,7 +1020,9 @@ Commit the claims service layer implementation to Git and implement ClaimsContro
 
 Perform functional API testing to verify claim submission, retrieval, assignment, status transitions, information requests, information responses and claim activity history.
 
-## Entry 11 - Claims Controller Implementation
+
+
+\## Entry 11 - Claims Controller Implementation
 
 
 
