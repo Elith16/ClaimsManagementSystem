@@ -585,19 +585,10 @@ I accepted the proposed database seeding approach and implemented sample users f
 
 
 
-Database seeding provides initial test data without requiring manual insertion of user records.
-
-
-
-Separating the seeding logic into a dedicated class improves code organization and maintainability.
-
-
-
-Checking for existing records prevents repeated insertion of sample users during normal application restarts.
-
-
-
-Restricting sample data seeding to the development environment helps prevent test users from being automatically inserted into a production database.
+* Database seeding provides initial test data without requiring manual insertion of user records.
+* Separating the seeding logic into a dedicated class improves code organization and maintainability.
+* Checking for existing records prevents repeated insertion of sample users during normal application restarts.
+* Restricting sample data seeding to the development environment helps prevent test users from being automatically inserted into a production database.
 
 
 
@@ -676,4 +667,113 @@ Authentication, authorization and claims business logic have not yet been implem
 
 
 Commit the database seeding implementation to Git and begin developing the claims REST API, including DTOs, business logic and controller endpoints.
+
+## Entry 09 - Data Transfer Objects (DTOs)
+
+
+
+\### My Prompt
+
+
+
+I requested step-by-step AI guidance on implementing Data Transfer Objects (DTOs) for the Claims Management System before developing the service layer and REST API endpoints.
+
+
+
+\### AI Recommendations
+
+
+
+\- Separate DTOs from database domain models.
+
+\- Use dedicated DTOs for different claim operations.
+
+\- Use data annotation attributes to validate incoming request data.
+
+\- Use nullable properties where appropriate.
+
+\- Return structured claim information through a dedicated response DTO.
+
+\- Keep database operations and business logic outside the DTO classes.
+
+\- Build the solution after implementing each DTO to identify compilation errors early.
+
+
+
+\### My Decision
+
+
+
+I accepted the proposed DTO structure and implemented six initial DTO classes for claim submission, claim retrieval, claim assignment, status updates, information requests and information responses.
+
+
+
+\### My Reasoning
+
+* Separating DTOs from domain models improves code organization and prevents unnecessary database properties from being directly exposed through the API.
+* Using dedicated DTOs for different operations allows the backend to control which information can be submitted or returned.
+* Data annotation attributes provide basic input validation before business operations are performed.
+* Keeping business logic outside the DTO classes improves maintainability and supports separation of responsibilities.
+
+
+
+\### Challenges and Overrides
+
+
+
+During the creation of RespondInformationDto.cs, an additional .cs extension was accidentally included in the filename.
+
+
+
+With AI guidance, I corrected the filename and successfully built the solution.
+
+
+
+No changes were made to the proposed DTO structure during this stage.
+
+
+
+\### Actions Taken
+
+
+
+\- Implemented CreateClaimDto.cs.
+
+\- Implemented ClaimResponseDto.cs.
+
+\- Implemented AssignClaimDto.cs.
+
+\- Implemented UpdateClaimStatusDto.cs.
+
+\- Implemented RequestInformationDto.cs.
+
+\- Implemented RespondInformationDto.cs.
+
+\- Applied appropriate data annotation attributes to request DTOs.
+
+\- Successfully built the solution after implementing each DTO.
+
+
+
+\### Outcome
+
+
+
+All six initial DTO classes have been implemented successfully. The solution builds without compilation errors.
+
+
+
+The DTOs establish the initial data structures required for communication between the frontend and backend.
+
+
+
+API endpoints, business rule enforcement, authorization and functional validation testing have not yet been implemented or verified.
+
+
+
+\### Next Step
+
+
+
+Implement the claims service layer to handle claim operations, enforce business rules, validate claim status transitions and interact with the database.
 
